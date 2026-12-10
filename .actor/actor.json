@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-llms-txt-ai-readiness-auditor",
+  "title": "MCP Discovery, llms.txt & AI Search Readiness Auditor",
+  "description": "Audits public B2B domains for llms.txt, /.well-known/mcp.json, AI crawler rules in robots.txt (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot), sitemap.xml, canonical/meta signals, and JSON-LD structured data.",
+  "version": "1.0",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "meta": {
+    "templateId": "js-crawlee-empty",
+    "generatedBy": "SuperOS-Apify-Factory"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
