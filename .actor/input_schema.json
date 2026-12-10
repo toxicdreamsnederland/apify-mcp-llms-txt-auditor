@@ -1,0 +1,30 @@
+{
+  "title": "MCP, llms.txt & AI Readiness Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Public B2B Domains or URLs",
+      "type": "array",
+      "description": "Public domains or https:// URLs to audit (max 100 deduplicated entries per run, max 2048 chars each). Zero PII collected.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "string",
+        "maxLength": 2048,
+        "pattern": "^(https?://)?([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}(:\\d{2,5})?(/.*)?$"
+      },
+      "prefill": ["https://www.dynonode.com"]
+    },
+    "maxDomains": {
+      "title": "Maximum Domains Cap",
+      "type": "integer",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Hard ceiling on audited domains per run (bounded cap: 1..100)."
+    }
+  },
+  "required": ["domains"]
+}
