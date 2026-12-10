@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "required": [
+      "domain",
+      "url",
+      "httpStatus",
+      "billed",
+      "readinessScore",
+      "grade",
+      "hasLlmsTxt",
+      "hasMcpDiscovery",
+      "hasSitemapXml",
+      "aiBotsAllowed",
+      "aiBotsBlocked",
+      "jsonLdTypes",
+      "gaps",
+      "coverageNote",
+      "auditedAt"
+    ],
+    "properties": {
+      "domain": { "type": "string", "title": "Domain" },
+      "url": { "type": "string", "title": "Audited Root URL" },
+      "httpStatus": { "type": "integer", "title": "HTTP Status" },
+      "billed": { "type": "boolean", "title": "PPE Event Billed" },
+      "readinessScore": { "type": "integer", "title": "AI & MCP Readiness Score (0-100)" },
+      "grade": { "type": "string", "title": "Readiness Grade (A-F)" },
+      "hasLlmsTxt": { "type": "boolean", "title": "/llms.txt Valid" },
+      "llmsTxtChars": { "type": "integer", "title": "/llms.txt Length" },
+      "hasMcpDiscovery": { "type": "boolean", "title": "/.well-known/mcp.json Valid" },
+      "mcpEndpoint": { "type": ["string", "null"], "title": "Declared MCP Endpoint" },
+      "hasSitemapXml": { "type": "boolean", "title": "/sitemap.xml Present" },
+      "hasRobotsTxt": { "type": "boolean", "title": "/robots.txt Present" },
+      "hasCanonical": { "type": "boolean", "title": "Canonical Tag Present" },
+      "hasMetaDescription": { "type": "boolean", "title": "Meta Description Present" },
+      "aiBotsAllowed": { "type": "array", "title": "AI Crawlers Allowed", "items": { "type": "string" } },
+      "aiBotsBlocked": { "type": "array", "title": "AI Crawlers Blocked", "items": { "type": "string" } },
+      "jsonLdTypes": { "type": "array", "title": "JSON-LD Schema @type Values", "items": { "type": "string" } },
+      "gaps": { "type": "array", "title": "Detected Readiness Gaps", "items": { "type": "string" } },
+      "coverageNote": { "type": "string", "title": "Scope & Accuracy Disclosure" },
+      "error": { "type": ["string", "null"], "title": "Error" },
+      "auditedAt": { "type": "string", "title": "UTC Timestamp" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "MCP & AI Readiness Signals",
+      "transformation": {
+        "fields": ["domain", "url", "httpStatus", "billed", "readinessScore", "grade", "hasLlmsTxt", "hasMcpDiscovery", "hasSitemapXml", "aiBotsBlocked", "jsonLdTypes", "gaps"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "url": { "label": "URL", "format": "link" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "billed": { "label": "Billed?", "format": "boolean" },
+          "readinessScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+          "hasMcpDiscovery": { "label": "MCP", "format": "boolean" },
+          "hasSitemapXml": { "label": "Sitemap", "format": "boolean" }
+        }
+      }
+    }
+  }
+}
