@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCP, /llms.txt & AI Readiness Results",
+  "description": "Structured /llms.txt, robots.txt AI crawler, MCP manifest, and JSON-LD audit items.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Audit Results Dataset",
+      "description": "Structured /llms.txt, robots.txt AI crawler, MCP manifest, and JSON-LD audit items.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
